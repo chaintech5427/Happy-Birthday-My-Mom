@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="th">
+<link>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Birthday My Mom 🎂💖</title>
+  <!-- โหลด Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- โหลดฟอนต์ภาษาไทยแนวอบอุ่น น่ารัก อ่านง่าย (Mali & Prompt) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:ital,wght@0,400;0,600;0,700;1,500&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- โหลด Canvas Confetti สำหรับพลุกระดาษฉลอง -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <link rel="stylesheet" href="styles.css">
+
+</head>
+<body class="relative flex flex-col items-center justify-center min-h-[100dvh] p-4 sm:p-6">
+    
+
+  <!-- ของตกแต่งลอยเบาๆ พื้นหลัง -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <div class="floating-decor absolute top-[6%] left-[7%] text-2xl sm:text-4xl opacity-75" style="animation-delay: 0s;">🎈</div>
+    <div class="floating-decor absolute top-[12%] right-[9%] text-2xl sm:text-3xl opacity-70" style="animation-delay: 1.2s;">✨</div>
+    <div class="floating-decor absolute bottom-[14%] left-[8%] text-2xl sm:text-3xl opacity-70" style="animation-delay: 2.1s;">💖</div>
+    <div class="floating-decor absolute bottom-[10%] right-[7%] text-3xl sm:text-4xl opacity-75" style="animation-delay: 0.8s;">🌸</div>
+    <div class="floating-decor absolute top-[45%] left-[3%] text-xl sm:text-2xl opacity-50" style="animation-delay: 1.7s;">⭐</div>
+    <div class="floating-decor absolute top-[38%] right-[4%] text-xl sm:text-2xl opacity-50" style="animation-delay: 2.6s;">🎀</div>
+  </div>
+
+  <!-- ปุ่มเปิด/ปิดเสียงมุมขวาบน -->
+  <button id="soundToggleBtn" type="button"
+    class="fixed top-3 right-3 sm:top-5 sm:right-5 z-50 bg-white/90 backdrop-blur-md border-2 border-pink-200 text-[#7A4956] px-4 py-2.5 sm:px-5 sm:py-3 rounded-full shadow-md hover:bg-pink-50 active:scale-95 transition flex items-center gap-2 text-sm sm:text-base font-bold">
+    <span id="soundIcon" class="text-lg sm:text-xl">🔊</span>
+    <span id="soundLabel">เสียงเปิดอยู่</span>
+  </button>
+
+  <!-- =========================================================
+       STAGE 0: หน้าจอ Countdown 5..1 พร้อมแสงสว่างเปิดสู่หน้าเค้ก
+  ========================================================== -->
+  <div id="countdownStage"
+    class="fixed inset-0 z-30 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-[#231520] via-[#3A1E2E] to-[#56283B] text-white transition-opacity duration-500 overflow-hidden">
+    
+    <!-- ลำแสงสว่างอุ่นๆ ที่จะขยายสว่างจ้าตอนนับถอยหลังจบ -->
+    <div id="lightBurstOverlay"
+      class="pointer-events-none absolute w-24 h-24 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,1)_0%,rgba(255,243,176,0.95)_35%,rgba(255,181,197,0.6)_70%,transparent_100%)] opacity-0 scale-0 transition-all duration-700 ease-out z-20">
+    </div>
+
+    <div class="relative z-10 flex flex-col items-center">
+      <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/25 px-5 py-2 rounded-full mb-5 text-sm sm:text-lg font-semibold text-pink-100">
+        <span>✨</span>
+        <span>เตรียมพบกับเซอร์ไพรส์วันเกิดคุณแม่...</span>
+      </div>
+
+      <!-- ตัวเลขนับถอยหลัง 5 -> 1 -->
+      <div id="countdownNumber"
+        class="countdown-pop text-8xl sm:text-9xl md:text-[140px] font-bold leading-none text-transparent bg-clip-text bg-gradient-to-b from-white via-[#FFF3B0] to-[#FF8FA3] drop-shadow-[0_0_35px_rgba(255,209,102,0.75)] select-none">
+        5
+      </div>
+
+      <p id="countdownCaption"
+        class="mt-6 text-lg sm:text-2xl text-pink-100/95 font-medium tracking-wide">
+        ตั้งใจรอรับความสุขเลยนะครับ/คะ 🎁💖
+      </p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       STAGE 1: หน้าเค้กวันเกิด & เป่าเทียน (Birthday Cake Stage)
+  ========================================================== -->
+  <main id="cakeStage" class="hidden relative z-10 w-full max-w-2xl mx-auto flex flex-col items-center text-center transition-all duration-700 pt-14 sm:pt-8">
+    
+    <!-- ป้ายหัวข้อด้านบน -->
+    <div class="inline-flex items-center gap-2 bg-white/90 backdrop-blur-sm border-2 border-pink-200/80 px-5 py-2.5 rounded-full shadow-sm mb-5 sm:mb-6">
+      <span class="text-lg sm:text-2xl">👑</span>
+      <span class="text-sm sm:text-lg font-bold text-[#D65A76] tracking-wide">วันพิเศษของคนพิเศษที่สุด</span>
+    </div>
+
+    <h1 class="text-3xl sm:text-5xl md:text-6xl font-bold text-[#5C3D46] leading-[1.45] sm:leading-[1.35] mb-5 sm:mb-6 drop-shadow-sm">
+      สุขสันต์วันเกิดนะครับ<br class="sm:hidden" /> <span class="inline-block mt-1 sm:mt-0 text-[#E05777]">คุณแม่สุดสวย!</span> 🎂✨
+    </h1>
+
+    <p id="instructionText" class="text-base sm:text-xl md:text-2xl text-[#6E4E57] max-w-xl px-3 mb-7 sm:mb-8 leading-[1.8] sm:leading-[1.75] font-medium">
+      อธิษฐานในใจแล้ว <span class="font-bold text-[#D65A76] underline decoration-pink-300 decoration-3 underline-offset-8">กดค้างที่เค้ก</span> เพื่อเป่าเทียนให้ดับเลยครับ 🌬️🕯️
+    </p>
+
+    <!-- พื้นที่เค้กวันเกิดแบบโต้ตอบได้ (Interactive Cake Area) -->
+    <div id="cakeTouchZone"
+      class="relative w-full max-w-[360px] sm:max-w-[440px] md:max-w-[480px] aspect-square flex flex-col items-center justify-end pb-4 cursor-pointer touch-none select-none group">
+      
+      <!-- เอฟเฟกต์วงแหวนลมตอนกดค้าง -->
+      <div id="windAura" class="absolute inset-4 rounded-full bg-gradient-to-t from-pink-200/30 via-sky-100/40 to-transparent opacity-0 scale-90 transition-all duration-200 pointer-events-none"></div>
+
+      <!-- เส้นลมเป่าน่ารักๆ (แสดงตอนกดค้าง) -->
+      <svg id="windLines" class="absolute top-12 left-4 w-28 h-20 opacity-0 transition-opacity duration-200 pointer-events-none" viewBox="0 0 120 80" fill="none">
+        <path d="M10 25 Q 45 15, 85 28" stroke="#90CDF4" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="12 8"/>
+        <path d="M5 45 Q 50 38, 95 48" stroke="#FBB6CE" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="16 8"/>
+        <path d="M18 62 Q 55 56, 88 64" stroke="#90CDF4" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 8"/>
+      </svg>
+
+      <!-- คอนเทนเนอร์สำหรับควันลอย (จะสร้างจุดควันด้วย JS ตอนเทียนดับ) -->
+      <div id="smokeContainer" class="absolute top-[16%] left-1/2 -translate-x-1/2 w-48 h-28 pointer-events-none z-30"></div>
+
+      <!-- ภาพวาด SVG เค้กวันเกิด 2 ชั้นสุดน่ารัก พร้อมเทียน 3 เล่ม -->
+      <svg id="birthdayCakeSvg" class="w-full h-auto drop-shadow-xl transition-transform duration-200 group-active:scale-[0.98]" viewBox="0 0 360 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- เงาใต้จานเค้ก -->
+        <ellipse cx="180" cy="316" rx="145" ry="16" fill="#E8C5CE" opacity="0.55"/>
+        
+        <!-- จานรองเค้กสีขาวขอบทอง -->
+        <ellipse cx="180" cy="306" rx="142" ry="18" fill="#FFFFFF" stroke="#F6D5DF" stroke-width="3"/>
+        <ellipse cx="180" cy="303" rx="126" ry="12" fill="#FFF5F7"/>
+
+        <!-- เค้กชั้นล่าง (สีชมพูพีชพาสเทล) -->
+        <path d="M62 225 H298 V292 C298 302 245 310 180 310 C115 310 62 302 62 292 V225 Z" fill="#FFB5C5"/>
+        <ellipse cx="180" cy="225" rx="118" ry="16" fill="#FFC8D4"/>
+
+        <!-- ครีมหยดย้อยชั้นล่าง -->
+        <path d="M62 225 C62 242 82 248 92 236 C102 224 114 252 128 252 C142 252 148 232 162 236 C176 240 184 256 198 254 C212 252 218 232 232 236 C246 240 256 250 268 238 C280 226 298 242 298 225 Z" fill="#FFFDF9"/>
+
+        <!-- เม็ดน้ำตาลตกแต่งชั้นล่าง -->
+        <circle cx="95" cy="272" r="4.5" fill="#FFF3B0"/>
+        <circle cx="135" cy="282" r="4.5" fill="#A0E7E5"/>
+        <circle cx="180" cy="276" r="5" fill="#FF758F"/>
+        <circle cx="225" cy="282" r="4.5" fill="#FFF3B0"/>
+        <circle cx="265" cy="270" r="4.5" fill="#A0E7E5"/>
+
+        <!-- เค้กชั้นบน (สีครีมวานิลลาละมุน) -->
+        <path d="M98 152 H262 V214 C262 222 225 228 180 228 C135 228 98 222 98 214 V152 Z" fill="#FFE5D9"/>
+        <ellipse cx="180" cy="152" rx="82" ry="13" fill="#FFF1EB"/>
+
+        <!-- ครีมสตรอว์เบอร์รีหยดชั้นบน -->
+        <path d="M98 152 C98 166 114 172 124 162 C134 152 144 176 156 176 C168 176 174 158 184 162 C194 166 202 178 214 174 C226 170 232 156 242 162 C252 168 262 164 262 152 Z" fill="#FF8FA3"/>
+
+        <!-- สตรอว์เบอร์รีและหัวใจตกแต่งบนหน้าเค้ก -->
+        <g transform="translate(116, 138)">
+          <path d="M12 6 C6 0 0 6 4 14 C8 20 12 23 12 23 C12 23 16 20 20 14 C24 6 18 0 12 6 Z" fill="#FF4D6D"/>
+          <path d="M8 5 L12 8 L16 5" stroke="#52B788" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(220, 138)">
+          <path d="M12 6 C6 0 0 6 4 14 C8 20 12 23 12 23 C12 23 16 20 20 14 C24 6 18 0 12 6 Z" fill="#FF4D6D"/>
+          <path d="M8 5 L12 8 L16 5" stroke="#52B788" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+
+        <!-- หน้าตายิ้มน่ารักบนเค้กชั้นล่าง -->
+        <circle cx="156" cy="264" r="3.5" fill="#5C3D46"/>
+        <circle cx="204" cy="264" r="3.5" fill="#5C3D46"/>
+        <ellipse cx="147" cy="270" rx="5" ry="3" fill="#FF8FA3" opacity="0.6"/>
+        <ellipse cx="213" cy="270" rx="5" ry="3" fill="#FF8FA3" opacity="0.6"/>
+        <path d="M173 267 Q180 274 187 267" stroke="#5C3D46" stroke-width="2.8" stroke-linecap="round"/>
+
+        <!-- ================= เทียนวันเกิด 3 เล่ม ================= -->
+        <!-- เทียนซ้าย -->
+        <g id="candle1">
+          <rect x="134" y="102" width="12" height="44" rx="5" fill="#FFFDF9" stroke="#FFD166" stroke-width="2"/>
+          <path d="M134 114 L146 120 M134 128 L146 134" stroke="#FF758F" stroke-width="3"/>
+          <line id="wick1" x1="140" y1="95" x2="140" y2="102" stroke="#5C3D46" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- จุดถ่านไฟแดงเรื่อที่ปลายไส้เทียน 1 -->
+          <circle id="ember1" cx="140" cy="95" r="2.6" fill="#FF5400" opacity="0"/>
+          <!-- เปลวไฟ 1 (ครอบด้วย wrapper เพื่อย่อขนาดตามแรงเป่าและดับสนิท) -->
+          <g id="flameWrap1" style="transform-origin: 140px 95px; transition: transform 0.08s ease-out, opacity 0.1s ease-out;">
+            <g class="candle-flame" style="transform-origin: 140px 95px;">
+              <ellipse cx="140" cy="82" rx="11" ry="16" fill="#FFD166" opacity="0.35"/>
+              <path d="M140 66 C132 77 132 90 140 94 C148 90 148 77 140 66 Z" fill="#FF9F1C"/>
+              <path d="M140 73 C136 80 136 89 140 92 C144 89 144 80 140 73 Z" fill="#FFF3B0"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- เทียนกลาง (สูงกว่านิดหน่อย) -->
+        <g id="candle2">
+          <rect x="174" y="92" width="12" height="52" rx="5" fill="#FFFDF9" stroke="#FF758F" stroke-width="2"/>
+          <path d="M174 106 L186 112 M174 120 L186 126 M174 134 L186 140" stroke="#72EFDD" stroke-width="3"/>
+          <line id="wick2" x1="180" y1="84" x2="180" y2="92" stroke="#5C3D46" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- จุดถ่านไฟแดงเรื่อที่ปลายไส้เทียน 2 -->
+          <circle id="ember2" cx="180" cy="84" r="2.8" fill="#FF5400" opacity="0"/>
+          <!-- เปลวไฟ 2 -->
+          <g id="flameWrap2" style="transform-origin: 180px 84px; transition: transform 0.08s ease-out, opacity 0.1s ease-out;">
+            <g class="candle-flame" style="transform-origin: 180px 84px; animation-delay: 0.15s;">
+              <ellipse cx="180" cy="70" rx="12" ry="18" fill="#FFD166" opacity="0.4"/>
+              <path d="M180 52 C171 65 171 79 180 84 C189 79 189 65 180 52 Z" fill="#FF9F1C"/>
+              <path d="M180 60 C175 68 175 78 180 81 C185 78 185 68 180 60 Z" fill="#FFF3B0"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- เทียนขวา -->
+        <g id="candle3">
+          <rect x="214" y="102" width="12" height="44" rx="5" fill="#FFFDF9" stroke="#FFD166" stroke-width="2"/>
+          <path d="M214 114 L226 120 M214 128 L226 134" stroke="#FF758F" stroke-width="3"/>
+          <line id="wick3" x1="220" y1="95" x2="220" y2="102" stroke="#5C3D46" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- จุดถ่านไฟแดงเรื่อที่ปลายไส้เทียน 3 -->
+          <circle id="ember3" cx="220" cy="95" r="2.6" fill="#FF5400" opacity="0"/>
+          <!-- เปลวไฟ 3 -->
+          <g id="flameWrap3" style="transform-origin: 220px 95px; transition: transform 0.08s ease-out, opacity 0.1s ease-out;">
+            <g class="candle-flame" style="transform-origin: 220px 95px; animation-delay: 0.3s;">
+              <ellipse cx="220" cy="82" rx="11" ry="16" fill="#FFD166" opacity="0.35"/>
+              <path d="M220 66 C212 77 212 90 220 94 C228 90 228 77 220 66 Z" fill="#FF9F1C"/>
+              <path d="M220 73 C216 80 216 89 220 92 C224 89 224 80 220 73 Z" fill="#FFF3B0"/>
+            </g>
+          </g>
+        </g>
+      </svg>
+
+      <!-- แถบความคืบหน้าการเป่าเทียน -->
+      <div id="blowProgressWrapper" class="w-full max-w-[320px] sm:max-w-[400px] mt-4 bg-white/90 backdrop-blur-sm p-3 sm:p-4 rounded-3xl border-2 border-pink-200 shadow-md transition-opacity duration-300">
+        <div class="w-full h-4 sm:h-5 bg-pink-100 rounded-full overflow-hidden">
+          <div id="blowProgressBar" class="h-full w-0 bg-gradient-to-r from-[#FF8FA3] via-[#FFB703] to-[#FF4D6D] rounded-full transition-all duration-75"></div>
+        </div>
+        <p id="blowStatusLabel" class="text-sm sm:text-lg font-bold text-[#8A5A68] mt-2.5 leading-relaxed">
+          👆 แตะค้างที่เค้กเพื่อเป่าเทียน (0%)
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       STAGE 2: ปุ่มเกริ่นนำสุดน่ารักตรงกลาง (Transition Overlay)
+  ========================================================== -->
+  <div id="transitionModal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 sm:p-6 bg-[#FFF5F7]/80 backdrop-blur-md transition-opacity duration-500">
+    <div id="transitionCard" class="relative w-full max-w-lg sm:max-w-xl bg-white/95 border-2 border-pink-200 rounded-3xl p-7 sm:p-10 text-center shadow-2xl">
+      <div class="text-5xl sm:text-6xl mb-4 animate-bounce">🎉💌✨</div>
+      <h2 class="text-2xl sm:text-4xl font-bold text-[#D65A76] mb-3 leading-snug">
+        เย้! เทียนดับครบทุกเล่มแล้ว!
+      </h2>
+      <p class="text-base sm:text-xl text-[#5C3D46] mb-7 leading-relaxed font-medium">
+        ขอให้คำอธิษฐานของคุณแม่เป็นจริงทุกข้อเลยนะครับ<br/>
+        หนูมีของขวัญพิเศษเล็กๆ น้อยๆ มาให้คุณแม่ดูด้วยครับ 👇
+      </p>
+
+      <!-- ปุ่มเกริ่นนำสุดน่ารักตรงกลาง -->
+      <button id="startVideoBtn" type="button"
+        class="intro-btn-enter w-full py-4 sm:py-5 px-6 sm:px-8 rounded-2xl bg-gradient-to-r from-[#FF758F] via-[#FF8FA3] to-[#F4A261] text-white font-bold text-lg sm:text-2xl shadow-lg hover:brightness-105 active:scale-95 transition flex items-center justify-center gap-2.5 cursor-pointer leading-snug">
+        <span>กดตรงนี้เพื่อดูของขวัญพิเศษสำหรับคุณแม่</span>
+        <span class="text-2xl sm:text-3xl">💝</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       STAGE 3: วิดีโอสไลด์โชว์ความทรงจำ (Video Photo Montage)
+  ========================================================== -->
+  <section id="videoStage" class="hidden relative z-20 w-full max-w-2xl mx-auto flex-col items-center pt-10 sm:pt-4">
+    
+    <!-- ส่วนหัวด้านบนของโหมดวิดีโอ -->
+    <div class="w-full flex items-center justify-between mb-3.5 px-1">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-block w-3 h-3 rounded-full bg-rose-500 animate-ping"></span>
+        <span class="text-base sm:text-xl font-bold text-[#7A4956]">ความทรงจำแสนอบอุ่นกับคุณแม่ 🎬</span>
+      </div>
+
+      <span class="bg-white/90 border-2 border-pink-200 text-[#D65A76] text-xs sm:text-base font-bold px-3.5 py-1.5 rounded-full shadow-sm">
+        💝 Special Edition
+      </span>
+    </div>
+
+    <!-- กรอบวิดีโอแนวตั้ง/จัตุรัสสไตล์ Reels / CapCut -->
+    <div id="videoFrame"
+      class="relative w-full aspect-[4/5] sm:aspect-[4/4] max-h-[70dvh] bg-[#2A1B20] rounded-3xl overflow-hidden shadow-2xl border-4 border-white ring-4 ring-pink-200/70">
+      
+      <!-- แถบ Progress ด้านบนแบบ Stories / Reels -->
+      <div id="storyBarsContainer" class="absolute top-3.5 left-3.5 right-3.5 z-30 flex gap-2">
+        <!-- แถบย่อยจะถูกสร้างตามจำนวนสไลด์ -->
+      </div>
+
+      <!-- พื้นที่แสดงภาพสไลด์พร้อมเอฟเฟกต์ Ken Burns -->
+      <div id="slideImageLayer" class="absolute inset-0 w-full h-full overflow-hidden">
+        <!-- รูปภาพจะถูกสลับแสดงที่นี่ -->
+      </div>
+
+      <!-- เลเยอร์ละอองแสง Bokeh & หัวใจลอยในวิดีโอ -->
+      <div id="videoEffectsLayer" class="absolute inset-0 pointer-events-none z-10 overflow-hidden"></div>
+
+      <!-- Gradient มืดด้านล่างเพื่อให้อ่านซับไตเติ้ลชัดเจน -->
+      <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/85 via-black/45 to-transparent pointer-events-none z-20"></div>
+
+      <!-- ป้ายสติกเกอร์มุมซ้ายบนในวิดีโอ -->
+      <div class="absolute top-9 left-4 z-20 bg-black/35 backdrop-blur-md border border-white/35 text-white text-sm sm:text-base font-semibold px-3.5 py-1.5 rounded-full flex items-center gap-2">
+        <span>💖</span>
+        <span id="slideBadgeText">Happy Birthday Mom</span>
+      </div>
+
+      <!-- ซับไตเติ้ลคำอวยพรซึ้งๆ ปนขี้เล่น -->
+      <div class="absolute inset-x-3 sm:inset-x-5 bottom-6 sm:bottom-8 z-30 text-center">
+        <div id="subtitleBox" class="inline-block bg-black/55 backdrop-blur-md border border-white/25 px-5 py-3.5 sm:px-7 sm:py-4.5 rounded-2xl shadow-lg max-w-[95%]">
+          <p id="subtitleText" class="text-white text-lg sm:text-2xl md:text-3xl font-bold leading-relaxed drop-shadow">
+            สุขสันต์วันเกิดนะครับคุณแม่ ❤️
+          </p>
+        </div>
+      </div>
+
+      <!-- การ์ดจบวิดีโอ (Finale Card Overlay) -->
+      <div id="videoFinaleOverlay" class="hidden absolute inset-0 z-40 bg-gradient-to-b from-[#FFF5F7]/95 via-[#FFE8EC]/95 to-[#FFD6E0]/95 backdrop-blur-md flex-col items-center justify-center p-6 sm:p-10 text-center">
+        <div class="text-6xl sm:text-7xl mb-4 animate-bounce">💐🎂💖</div>
+        <h3 class="text-3xl sm:text-4xl font-bold text-[#D65A76] mb-3 leading-tight">
+          รักคุณแม่ที่สุดในโลกเลย!
+        </h3>
+        <p class="text-base sm:text-xl text-[#5C3D46] max-w-md leading-relaxed font-medium mb-7">
+          ขอให้คุณแม่มีสุขภาพร่างกายแข็งแรง มีความสุขในทุกๆ วัน ยิ้มเยอะๆ และอยู่เป็นร่มโพธิ์ร่มไทรที่น่ารักของหนูแบบนี้ตลอดไปนะครับ 🥰✨
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3.5 w-full max-w-md">
+          <button id="replayVideoBtn" type="button"
+            class="flex-1 py-4 px-5 rounded-2xl bg-gradient-to-r from-[#FF758F] to-[#F4A261] text-white font-bold text-base sm:text-xl shadow-md hover:brightness-105 active:scale-95 transition">
+            🔄 ดูวิดีโออีกครั้ง
+          </button>
+          <button id="backToCakeBtn" type="button"
+            class="flex-1 py-4 px-5 rounded-2xl bg-white border-2 border-pink-300 text-[#D65A76] font-bold text-base sm:text-xl shadow-sm hover:bg-pink-50 active:scale-95 transition">
+            🎂 เป่าเค้กอีกรอบ
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- แถบควบคุมวิดีโอด้านล่าง -->
+    <div class="w-full mt-4 bg-white/90 backdrop-blur-md border-2 border-pink-200 rounded-2xl p-3.5 sm:p-4 shadow-md flex items-center justify-between gap-2">
+      <button id="playPauseBtn" type="button"
+        class="px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl bg-pink-100 hover:bg-pink-200 text-[#D65A76] font-bold text-sm sm:text-lg transition active:scale-95 flex items-center gap-2">
+        <span id="playPauseIcon" class="text-base sm:text-xl">⏸️</span>
+        <span id="playPauseLabel">หยุดชั่วคราว</span>
+      </button>
+
+      <div class="text-sm sm:text-lg text-[#7A4956] font-semibold text-center">
+        สไลด์ที่ <span id="currentSlideNum" class="font-bold text-[#D65A76] text-base sm:text-xl">1</span> / <span id="totalSlideNum">5</span>
+      </div>
+
+      <button id="nextSlideBtn" type="button"
+        class="px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl bg-pink-100 hover:bg-pink-200 text-[#D65A76] font-bold text-sm sm:text-lg transition active:scale-95 flex items-center gap-1.5">
+        <span>ถัดไป</span>
+        <span class="text-base sm:text-xl">⏭️</span>
+      </button>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

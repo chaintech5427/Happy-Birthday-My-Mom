@@ -1,0 +1,341 @@
+:root {
+  --bg-cream: #fff8f3;
+  --pink-soft: #ffd6e0;
+  --peach-warm: #ffdac1;
+  --rose-accent: #ff758f;
+  --gold-warm: #f4a261;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+body {
+  font-family: "Mali", "Prompt", sans-serif;
+  background: linear-gradient(135deg, #fff8f3 0%, #ffe8ec 50%, #fff0e5 100%);
+  color: #5c3d46;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  margin: 0;
+}
+
+/* ตัวเลขนับถอยหลังเด้งนุ่มๆ ทุกวินาที */
+@keyframes countdownPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.45) translateY(16px);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.12) translateY(0);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  100% {
+    opacity: 0.15;
+    transform: scale(0.92) translateY(-8px);
+  }
+}
+
+.countdown-pop {
+  animation: countdownPop 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* แสงสว่างพุ่งขยายคลุมหน้าจอก่อนเผยหน้าเป่าเค้ก */
+.light-burst-active {
+  opacity: 1 !important;
+  transform: scale(45) !important;
+  box-shadow: 0 0 140px 80px rgba(255, 250, 224, 0.95);
+}
+
+/* เอฟเฟกต์ของตกแต่งลอยพื้นหลัง */
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(6deg);
+  }
+}
+.floating-decor {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+/* เปลวไฟเทียนดุ๊กดิ๊ก */
+@keyframes flicker {
+  0%,
+  100% {
+    transform: scale(1) rotate(-2deg);
+    opacity: 0.95;
+  }
+  25% {
+    transform: scale(1.06, 0.96) rotate(2deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.95, 1.05) rotate(-1deg);
+    opacity: 0.9;
+  }
+  75% {
+    transform: scale(1.04, 0.98) rotate(3deg);
+    opacity: 1;
+  }
+}
+.candle-flame {
+  transform-origin: bottom center;
+  animation: flicker 0.45s infinite alternate ease-in-out;
+  transition:
+    transform 0.15s ease,
+    opacity 0.3s ease;
+}
+
+/* เปลวไฟตอนโดนเป่าแรงๆ */
+@keyframes blowShake {
+  0% {
+    transform: skewX(-24deg) scaleY(0.75) translateX(4px);
+  }
+  50% {
+    transform: skewX(-36deg) scaleY(0.55) translateX(8px);
+  }
+  100% {
+    transform: skewX(-20deg) scaleY(0.78) translateX(3px);
+  }
+}
+.candle-flame.blowing {
+  animation: blowShake 0.1s infinite alternate !important;
+}
+
+/* ถ่านไฟแดงเรื่อๆ ที่ปลายไส้เทียนตอนเพิ่งดับ */
+@keyframes emberCooldown {
+  0% {
+    opacity: 1;
+    transform: scale(1.25);
+    fill: #ff5400;
+  }
+  35% {
+    opacity: 0.9;
+    transform: scale(1);
+    fill: #e63946;
+  }
+  75% {
+    opacity: 0.45;
+    transform: scale(0.75);
+    fill: #9e2a2b;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.3);
+    fill: #2b2d42;
+  }
+}
+.wick-ember-active {
+  animation: emberCooldown 1.6s ease-out forwards;
+}
+
+/* ควันสีขาวอมเทานุ่มๆ ลอยพลิ้วขึ้นหลังเทียนดับ */
+@keyframes smokeRise {
+  0% {
+    opacity: 0;
+    transform: translateY(0px) translateX(0px) scale(0.45);
+  }
+  18% {
+    opacity: 0.85;
+  }
+  55% {
+    opacity: 0.55;
+    transform: translateY(-48px) translateX(10px) scale(1.35);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-105px) translateX(-8px) scale(2.15);
+  }
+}
+.smoke-puff {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(215, 215, 222, 0.55) 55%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(2.2px);
+  animation: smokeRise 2.5s ease-out forwards;
+}
+.candle-flame.blowing {
+  animation: blowShake 0.12s infinite alternate !important;
+}
+
+/* ควันสีขาวนุ่มๆ ลอยขึ้นหลังเทียนดับ */
+@keyframes smokeRise {
+  0% {
+    opacity: 0;
+    transform: translateY(0px) translateX(0px) scale(0.5);
+  }
+  20% {
+    opacity: 0.75;
+  }
+  60% {
+    opacity: 0.45;
+    transform: translateY(-45px) translateX(8px) scale(1.3);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-95px) translateX(-6px) scale(2);
+  }
+}
+.smoke-puff {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(230, 230, 235, 0.4) 60%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(2px);
+  animation: smokeRise 2.4s ease-out forwards;
+}
+
+/* ปุ่มเกริ่นนำตรงกลางเด้งน่ารัก */
+@keyframes popHeartbeat {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  82% {
+    transform: scale(0.97);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes gentlePulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 12px 30px rgba(255, 117, 143, 0.38);
+  }
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 16px 40px rgba(255, 117, 143, 0.55);
+  }
+}
+.intro-btn-enter {
+  animation:
+    popHeartbeat 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+    gentlePulse 2.2s ease-in-out 0.7s infinite;
+}
+
+/* เอฟเฟกต์ Ken Burns สำหรับวิดีโอภาพความทรงจำ */
+@keyframes kenBurnsZoomIn {
+  0% {
+    transform: scale(1) translate(0%, 0%);
+  }
+  100% {
+    transform: scale(1.15) translate(-2%, -1.5%);
+  }
+}
+@keyframes kenBurnsZoomOut {
+  0% {
+    transform: scale(1.15) translate(2%, 1%);
+  }
+  100% {
+    transform: scale(1) translate(0%, 0%);
+  }
+}
+@keyframes kenBurnsPanRight {
+  0% {
+    transform: scale(1.1) translate(-3%, 0%);
+  }
+  100% {
+    transform: scale(1.12) translate(3%, -1%);
+  }
+}
+.kb-zoom-in {
+  animation: kenBurnsZoomIn 6.5s ease-out forwards;
+}
+.kb-zoom-out {
+  animation: kenBurnsZoomOut 6.5s ease-out forwards;
+}
+.kb-pan-right {
+  animation: kenBurnsPanRight 6.5s ease-out forwards;
+}
+
+/* เอฟเฟกต์ซับไตเติ้ลขึ้นแบบวิดีโอตัดต่อ */
+@keyframes subtitleFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+  88% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+}
+.subtitle-animate {
+  animation: subtitleFadeUp 5.4s ease-in-out forwards;
+}
+
+/* ละอองแสง Bokeh ในวิดีโอ */
+@keyframes bokehFloat {
+  0% {
+    transform: translateY(100%) scale(0.6);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-120%) scale(1.2);
+    opacity: 0;
+  }
+}
+.bokeh-dot {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(255, 214, 224, 0.2) 70%,
+    transparent 100%
+  );
+  pointer-events: none;
+  animation: bokehFloat linear infinite;
+}
+
+/* Custom Scrollbar ซ่อนแถบเลื่อนส่วนเกิน */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: #ffc2d1;
+  border-radius: 999px;
+}
